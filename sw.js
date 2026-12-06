@@ -2,12 +2,12 @@
  * - Navegación: primero la red (así cada actualización publicada llega al abrir la app);
  *   sin conexión o si el servidor responde con error, la última versión guardada.
  * - Resto (iconos, fuentes): caché primero.
- * 1.5.7 lo sustituye build.mjs con la versión de package.json. */
-const CACHE = 'habitos-1.5.7';
+ * 1.5.8 lo sustituye build.mjs con la versión de package.json. */
+const CACHE = 'habitos-1.5.8';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -39,7 +39,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (req.mode === 'navigate') {
     // Si la red tarda más de 3 s (o está bloqueada), se abre la copia guardada; la red sigue actualizando la copia por detrás.
-    const net = fetch(req);
+    const net = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }); // pide siempre la versión publicada más reciente
     const timeout = new Promise((resolve) => setTimeout(resolve, 3000)).then(() => cachedApp()).then((c) => c || net);
     e.respondWith(Promise.race([
       net
