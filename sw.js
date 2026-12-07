@@ -2,8 +2,8 @@
  * - Navegación: primero la red (así cada actualización publicada llega al abrir la app);
  *   sin conexión o si el servidor responde con error, la última versión guardada.
  * - Resto (iconos, fuentes): caché primero.
- * 1.6.2 lo sustituye build.mjs con la versión de package.json. */
-const CACHE = 'habitos-1.6.2';
+ * 1.6.3 lo sustituye build.mjs con la versión de package.json. */
+const CACHE = 'habitos-1.6.3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
