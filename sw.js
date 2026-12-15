@@ -3,7 +3,7 @@
  *   sin conexión o si el servidor responde con error, la última versión guardada.
  * - Resto (iconos, fuentes): caché primero.
  * 1.6.4 lo sustituye build.mjs con la versión de package.json. */
-const CACHE = 'habitos-1.6.5';
+const CACHE = 'habitos-1.6.6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
